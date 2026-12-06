@@ -1,5 +1,6 @@
 import { Icon } from "./Icons";
 import Reveal from "./Reveal";
+import ProjectScreen from "./ProjectScreen";
 import { projects, type Project } from "../lib/data";
 
 /* Accent -> token text-class only (neumorphism: no tinted bg/border). */
@@ -66,6 +67,8 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
             {p.name}
           </a>
         </h3>
+
+        <ProjectScreen name={p.name} />
 
         {/* Description */}
         <p className="mt-2 leading-relaxed text-muted">{p.description}</p>

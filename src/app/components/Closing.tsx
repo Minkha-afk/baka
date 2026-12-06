@@ -3,6 +3,7 @@ import Reveal from "./Reveal";
 import SparkleButton from "./SparkleButton";
 import Clock from "./Clock";
 import CopyEmail from "./CopyEmail";
+import { Ripple } from "./lib/Ripple";
 import { education, profile, type EducationItem } from "../lib/data";
 
 export default function Closing() {
@@ -147,9 +148,12 @@ export default function Closing() {
             </div>
 
             {/* Decorative live clock */}
-            <div className="mt-12 flex flex-col items-center gap-4">
-              <Clock />
-              <span className="mono-label">{" always on the clock"}</span>
+            <div className="relative mt-12 flex flex-col items-center gap-4 py-10">
+              <Ripple mainCircleSize={230} numCircles={6} mainCircleOpacity={0.35} />
+              <div className="relative">
+                <Clock />
+              </div>
+              <span className="mono-label relative">{" always on the clock"}</span>
             </div>
           </div>
           </div>

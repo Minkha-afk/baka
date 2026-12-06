@@ -1,5 +1,7 @@
 "use client";
 
+import type React from "react";
+
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 
 type RevealProps = {
@@ -25,7 +27,7 @@ export default function Reveal({
   className = "",
   once = true,
 }: RevealProps) {
-  const Tag: ElementType = as ?? "div";
+  const Tag = (as ?? "div") as "div";
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -53,13 +55,21 @@ export default function Reveal({
       { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
     );
 
-    observer.observe(node);
-    return () => observer.disconnect();
+    // Hold entrance animations until the intro curtain lifts.
+    const root = document.documentElement;
+    const start = () => observer.observe(node);
+    if (!root.classList.contains("js") || root.classList.contains("ready")) start();
+    else window.addEventListener("site:ready", start, { once: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("site:ready", start);
+    };
   }, [once]);
 
   return (
     <Tag
-      ref={ref}
+      ref={ref as React.RefObject<HTMLDivElement>}
       className={`reveal ${visible ? "is-visible" : ""} ${className}`}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >

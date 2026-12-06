@@ -1,4 +1,5 @@
 import { Icon } from "./Icons";
+import Orbit from "./Orbit";
 import Reveal from "./Reveal";
 import { skillGroups, type SkillGroup } from "../lib/data";
 
@@ -60,6 +61,7 @@ export default function TechStack() {
 
                 {/* blurb */}
                 <p className="text-muted text-sm mt-3">{group.blurb}</p>
+                {i === 0 ? <div className="hidden flex-1 items-center sm:flex"><Orbit /></div> : null}
 
                 {/* items — soft chips pinned to the bottom */}
                 <ul className="flex flex-wrap gap-2 mt-auto pt-5">

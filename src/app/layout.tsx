@@ -73,7 +73,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('mic-boot')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('boot')}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
