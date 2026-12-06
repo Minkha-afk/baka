@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icons";
 import SparkleButton from "./SparkleButton";
 import { navLinks, profile } from "../lib/data";
@@ -8,6 +8,48 @@ import { navLinks, profile } from "../lib/data";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string>("");
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  /* Scrollspy — highlight the section currently in view */
+  useEffect(() => {
+    const ids = navLinks.map((l) => l.href.slice(1));
+    const els = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    els.forEach((el) => obs.observe(el));
+    const onTop = () => {
+      if (window.scrollY < 200) setActive("");
+    };
+    window.addEventListener("scroll", onTop, { passive: true });
+    return () => {
+      obs.disconnect();
+      window.removeEventListener("scroll", onTop);
+    };
+  }, []);
+
+  /* Slide the inset pill under the active link */
+  useEffect(() => {
+    const measure = () => {
+      const list = listRef.current;
+      if (!list || !active) return setPill(null);
+      const a = list.querySelector<HTMLAnchorElement>(`a[href="${active}"]`);
+      if (!a) return setPill(null);
+      setPill({ left: a.offsetLeft, width: a.offsetWidth });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [active]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -33,7 +75,7 @@ export default function Navbar() {
             aria-label="Home"
             className="flex items-center gap-3 cursor-pointer"
           >
-            <span className="grid h-[38px] w-[38px] place-items-center rounded-2xl bg-bg inset-sm font-mono text-[0.72rem] font-bold tracking-tight text-accent">
+            <span className="relative grid h-[38px] w-[38px] place-items-center overflow-hidden rounded-2xl bg-bg inset-sm font-mono text-[0.72rem] font-bold tracking-tight text-accent">
               MIC
             </span>
             <span className="hidden font-mono text-sm font-semibold text-fg sm:inline">
@@ -42,12 +84,24 @@ export default function Navbar() {
           </a>
 
           {/* Center — desktop nav links */}
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul ref={listRef} className="relative hidden items-center gap-1 lg:flex">
+            <span
+              aria-hidden="true"
+              className="nav-pill"
+              style={{
+                left: pill?.left ?? 0,
+                width: pill?.width ?? 0,
+                opacity: pill ? 1 : 0,
+              }}
+            />
             {navLinks.map((link) => (
-              <li key={link.href}>
+              <li key={link.href} className="relative">
                 <a
                   href={link.href}
-                  className="rounded-full px-3 py-2 font-mono text-sm text-muted transition-colors duration-200 hover:text-accent cursor-pointer"
+                  aria-current={active === link.href ? "true" : undefined}
+                  className={`relative block rounded-full px-3.5 py-2 font-mono text-sm transition-colors duration-200 hover:text-accent cursor-pointer ${
+                    active === link.href ? "text-accent" : "text-muted"
+                  }`}
                 >
                   {link.label}
                 </a>
@@ -97,7 +151,7 @@ export default function Navbar() {
 
         {/* Mobile — dropdown panel */}
         {open && (
-          <div className="card mt-2 p-3 lg:hidden">
+          <div className="card mt-2 p-3 lg:hidden reveal is-visible">
             <ul className="flex flex-col">
               {navLinks.map((link) => (
                 <li key={link.href}>

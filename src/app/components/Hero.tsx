@@ -1,6 +1,9 @@
 import { Icon } from "./Icons";
 import Reveal from "./Reveal";
 import SparkleButton from "./SparkleButton";
+import TerminalAnim from "./TerminalAnim";
+import RoleRotator from "./RoleRotator";
+import CountUp from "./CountUp";
 import { profile, stats } from "../lib/data";
 
 export default function Hero() {
@@ -9,6 +12,14 @@ export default function Hero() {
       id="top"
       className="relative mx-auto w-full max-w-6xl px-5 sm:px-8 pt-32 pb-16 sm:pt-40 sm:pb-24"
     >
+      {/* backdrop — dot grid + floating neumorphic ornaments */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="dot-grid" />
+        <span className="orb float-slow hidden sm:block h-16 w-16 top-28 right-[6%]" />
+        <span className="orb-ring float-slower hidden md:block h-28 w-28 top-[34%] -left-24" />
+        <span className="orb float-slower hidden lg:block h-7 w-7 top-[46%] left-[52%]" />
+      </div>
+
       <div className="grid lg:grid-cols-12 gap-10 items-center">
         {/* LEFT */}
         <div className="lg:col-span-7">
@@ -27,16 +38,27 @@ export default function Hero() {
           <Reveal delay={90}>
             <h1 className="mt-6 text-4xl sm:text-6xl font-semibold leading-[1.05] text-fg">
               {profile.firstName}{" "}
-              <span className="grad-text">
+              <span className="grad-anim">
                 {profile.name.slice(profile.firstName.length).trim()}
               </span>
             </h1>
+            <div className="flourish mt-5" aria-hidden="true" />
           </Reveal>
 
           <Reveal delay={150}>
             <p className="mt-4 font-mono text-accent text-base sm:text-lg">
               <span className="text-faint">$ </span>
-              {profile.role}
+              <span className="sr-only">{profile.role}</span>
+              <span aria-hidden="true">
+                <RoleRotator
+                  words={[
+                    "DevOps Engineer",
+                    "Full-Stack Developer",
+                    "CI/CD Automator",
+                    "Cloud & Infra Builder",
+                  ]}
+                />
+              </span>
             </p>
           </Reveal>
 
@@ -49,7 +71,7 @@ export default function Hero() {
 
           <Reveal delay={270}>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#work" className="btn-primary">
+              <a href="#work" className="btn-primary magnetic">
                 View my work
                 <Icon name="arrowRight" size={18} />
               </a>
@@ -68,7 +90,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="GitHub profile"
-                className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-bg raise-sm text-muted transition hover:inset-sm hover:text-accent"
+                className="magnetic flex h-[42px] w-[42px] items-center justify-center rounded-full bg-bg raise-sm text-muted transition hover:inset-sm hover:text-accent"
               >
                 <Icon name="github" size={19} />
               </a>
@@ -77,14 +99,14 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="LinkedIn profile"
-                className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-bg raise-sm text-muted transition hover:inset-sm hover:text-accent"
+                className="magnetic flex h-[42px] w-[42px] items-center justify-center rounded-full bg-bg raise-sm text-muted transition hover:inset-sm hover:text-accent"
               >
                 <Icon name="linkedin" size={19} />
               </a>
               <a
                 href={`mailto:${profile.email}`}
                 aria-label="Send an email"
-                className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-bg raise-sm text-muted transition hover:inset-sm hover:text-accent"
+                className="magnetic flex h-[42px] w-[42px] items-center justify-center rounded-full bg-bg raise-sm text-muted transition hover:inset-sm hover:text-accent"
               >
                 <Icon name="mail" size={19} />
               </a>
@@ -95,47 +117,31 @@ export default function Hero() {
         {/* RIGHT — neumorphic CI/CD console */}
         <div className="lg:col-span-5">
           <Reveal delay={240}>
-            <div className="card-inset overflow-hidden rounded-2xl">
+            <div className="halo rounded-2xl">
+            <div className="card-inset rim overflow-hidden rounded-2xl bg-bg">
               {/* Top strip */}
               <div className="flex items-center px-5 pt-4 pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-bg inset-sm text-accent" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-bg inset-sm text-cyan" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-bg inset-sm text-faint" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80 inset-sm" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80 inset-sm" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80 inset-sm" />
                 </div>
                 <span className="flex-1 text-center font-mono text-xs text-faint">
                   deploy.sh
                 </span>
-                <span className="w-[46px]" aria-hidden="true" />
+                <span className="flex w-[46px] items-center justify-end gap-1.5 font-mono text-[10px] uppercase tracking-wider text-faint">
+                  <span className="live-dot" />
+                  live
+                </span>
               </div>
 
               <div className="px-5">
                 <div className="divider" />
               </div>
 
-              {/* Body */}
-              <div className="font-mono text-[13px] leading-relaxed p-5">
-                <p className="text-fg">$ git push origin main</p>
-                <p className="text-muted">
-                  <span className="text-muted">&#45;&gt;</span> webhook received - pulling on 5 VPS
-                </p>
-                <p className="mt-1 text-fg">
-                  <span className="text-accent">ok</span> docker compose build
-                </p>
-                <p className="text-fg">
-                  <span className="text-accent">ok</span> swarm rolling update (multi-node)
-                </p>
-                <p className="text-cyan">
-                  <span className="text-accent">ok</span> nginx reverse proxy - reload
-                </p>
-                <p className="text-fg">
-                  <span className="text-accent">ok</span> pm2 zero-downtime restart
-                </p>
-                <p className="mt-2 font-semibold text-fg">
-                  deployed in 14s - 0 downtime
-                  <span className="ml-0.5 animate-blink text-accent">&#9612;</span>
-                </p>
-              </div>
+              {/* Body — self-typing deploy log */}
+              <TerminalAnim />
+            </div>
             </div>
           </Reveal>
         </div>
@@ -149,7 +155,7 @@ export default function Hero() {
             delay={360 + i * 80}
             className={i % 2 === 1 ? "sm:translate-y-3" : ""}
           >
-            <div className="card p-4">
+            <div className="card card-hover rim tilt p-4">
               <span
                 className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-bg inset-sm ${
                   i % 2 === 0 ? "text-accent" : "text-cyan"
@@ -157,7 +163,9 @@ export default function Hero() {
               >
                 <Icon name={stat.icon} size={20} />
               </span>
-              <p className="mt-3 font-display text-2xl text-fg">{stat.value}</p>
+              <p className="mt-3 font-display text-2xl text-fg">
+                <CountUp value={stat.value} />
+              </p>
               <p className="text-muted text-sm">{stat.label}</p>
             </div>
           </Reveal>

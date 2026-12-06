@@ -2,6 +2,7 @@ import { Icon } from "./Icons";
 import Reveal from "./Reveal";
 import SparkleButton from "./SparkleButton";
 import Clock from "./Clock";
+import CopyEmail from "./CopyEmail";
 import { education, profile, type EducationItem } from "../lib/data";
 
 export default function Closing() {
@@ -13,7 +14,7 @@ export default function Closing() {
         className="relative mx-auto w-full max-w-6xl scroll-mt-24 px-5 sm:px-8 py-20 sm:py-28"
       >
         <Reveal>
-          <span className="eyebrow">{" education"}</span>
+          <span className="eyebrow"><span className="idx">05</span>education</span>
           <h2 className="grad-text mt-5 text-3xl sm:text-5xl font-display">
             Education
           </h2>
@@ -22,7 +23,7 @@ export default function Closing() {
         <div className="mt-10 flex flex-col gap-5">
           {education.map((item: EducationItem, i: number) => (
             <Reveal key={item.degree} delay={i * 80}>
-              <article className="card card-hover p-6 flex gap-4 items-start">
+              <article className="card card-hover rim tilt p-6 flex gap-4 items-start">
                 <span className="inset-sm grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-bg">
                   <Icon name="graduationCap" className="text-accent" size={22} />
                 </span>
@@ -52,8 +53,10 @@ export default function Closing() {
         className="relative mx-auto w-full max-w-6xl scroll-mt-24 px-5 sm:px-8 py-20 sm:py-28"
       >
         <Reveal>
-          <div className="card p-8 sm:p-12 rounded-3xl">
-            <span className="eyebrow">{" contact"}</span>
+          <div className="halo rounded-3xl">
+          <div className="card rim relative overflow-hidden p-8 sm:p-12 rounded-3xl">
+            <span aria-hidden="true" className="orb-ring float-slow pointer-events-none absolute -right-10 -top-10 hidden h-40 w-40 sm:block" />
+            <span className="eyebrow"><span className="idx">06</span>contact</span>
             <h2 className="grad-text mt-5 text-3xl sm:text-5xl font-display">
               Let&apos;s build something reliable
             </h2>
@@ -66,7 +69,7 @@ export default function Closing() {
             <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href={`mailto:${profile.email}`}
-                className="btn-primary"
+                className="btn-primary magnetic"
                 aria-label="Email me"
               >
                 Email me
@@ -77,6 +80,7 @@ export default function Closing() {
                 label="Download resume"
                 download
               />
+              <CopyEmail email={profile.email} />
             </div>
 
             {/* contact grid */}
@@ -148,15 +152,25 @@ export default function Closing() {
               <span className="mono-label">{" always on the clock"}</span>
             </div>
           </div>
+          </div>
         </Reveal>
       </section>
 
       {/* ============================ FOOTER ============================ */}
-      <footer className="mx-auto w-full max-w-6xl px-5 sm:px-8 pb-12">
+      <footer className="mx-auto w-full max-w-6xl overflow-hidden px-5 sm:px-8 pb-12">
+        <p
+          aria-hidden="true"
+          className="engraved mb-6 text-center font-display text-[18vw] font-bold lg:text-[12rem]"
+        >
+          MINKHA
+        </p>
         <div className="divider" />
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 font-mono text-sm text-faint">
           <p>&copy; 2026 Minhazul Islam Choudhury</p>
-          <p>Built with Next.js &amp; Tailwind CSS</p>
+          <p className="inline-flex items-center gap-2">
+            <span className="live-dot" />
+            Built with Next.js &amp; Tailwind CSS
+          </p>
           <a
             href="#top"
             aria-label="Back to top"

@@ -36,7 +36,7 @@ export default function About() {
       className="relative mx-auto w-full max-w-6xl scroll-mt-24 px-5 sm:px-8 py-20 sm:py-28"
     >
       <Reveal>
-        <span className="eyebrow">{"about"}</span>
+        <span className="eyebrow"><span className="idx">01</span>about</span>
         <h2 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-semibold">
           <span className="grad-text">Bridging infrastructure and product</span>
         </h2>
@@ -45,7 +45,8 @@ export default function About() {
       <div className="grid lg:grid-cols-12 gap-8 mt-12">
         {/* LEFT — narrative */}
         <Reveal className="lg:col-span-7" delay={60}>
-          <div className="card-inset p-6 sm:p-8 rounded-3xl h-full">
+          <div className="card-inset relative overflow-hidden p-6 sm:p-8 rounded-3xl h-full">
+            <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-10 select-none font-display text-[9rem] font-bold leading-none text-fg/[0.04]">&ldquo;</span>
             <p className="text-muted leading-relaxed">
               I live where infrastructure meets delivery. I build CI/CD
               pull-and-deploy pipelines that ship zero-touch releases across
@@ -83,7 +84,7 @@ export default function About() {
         <div className="lg:col-span-5 flex flex-col gap-5">
           {focuses.map((f) => (
             <Reveal key={f.title} delay={f.delay} className={f.offset}>
-              <div className="card card-hover p-5 rounded-2xl">
+              <div className="card card-hover rim tilt p-5 rounded-2xl">
                 <div className="flex items-start gap-4">
                   <span className="inline-flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl bg-bg inset-sm">
                     <span className={f.tone}>

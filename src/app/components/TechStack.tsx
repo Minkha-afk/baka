@@ -27,7 +27,7 @@ export default function TechStack() {
     >
       {/* header */}
       <Reveal className="max-w-2xl">
-        <span className="eyebrow">{" stack"}</span>
+        <span className="eyebrow"><span className="idx">02</span>stack</span>
         <h2 className="grad-text mt-5 text-3xl sm:text-4xl md:text-5xl font-display">
           The tools I ship with
         </h2>
@@ -44,15 +44,18 @@ export default function TechStack() {
           const tone = accentText[group.accent];
           return (
             <Reveal key={group.title} delay={i * 70} className={`${layout[i]} h-full`}>
-              <article className="card card-hover p-6 flex flex-col h-full">
+              <article className="card card-hover rim tilt group p-6 flex flex-col h-full">
                 {/* icon well (engraved) + title */}
                 <div className="flex items-center gap-4">
-                  <span className="inset-sm flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-bg">
+                  <span className="inset-sm flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-bg transition-transform duration-500 group-hover:rotate-[8deg] group-hover:scale-110">
                     <Icon name={group.icon} className={tone} size={22} />
                   </span>
                   <h3 className="font-display text-lg text-fg leading-tight">
                     {group.title}
                   </h3>
+                  <span className="ml-auto font-mono text-xs text-faint">
+                    {String(group.items.length).padStart(2, "0")}
+                  </span>
                 </div>
 
                 {/* blurb */}

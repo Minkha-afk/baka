@@ -19,13 +19,24 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
       delay={i * 100}
       className={p.featured ? "lg:col-span-3" : "lg:col-span-6"}
     >
-      <article className="card card-hover flex h-full flex-col p-6 sm:p-7">
+      <article className="card card-hover rim tilt group relative flex h-full flex-col overflow-hidden p-6 sm:p-7">
+        {/* giant engraved index */}
+        <span
+          aria-hidden="true"
+          className="engraved pointer-events-none absolute -z-10 -bottom-6 right-4 font-display text-[8rem] font-bold sm:text-[9rem]"
+        >
+          {String(i + 1).padStart(2, "0")}
+        </span>
         {/* Top row */}
         <div className="flex items-center justify-between gap-3">
-          <div className="inset-sm grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-bg">
+          <div className="inset-sm grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-bg transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
             <Icon name={p.icon} className={map.text} size={22} />
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-bg inset-sm px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#15803d]">
+              <span className="live-dot" />
+              Live
+            </span>
             <span className="chip">{p.tag}</span>
             <a
               href={p.url}
@@ -74,13 +85,26 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
         </ul>
 
         {/* Stack chips */}
-        <div className="mt-auto flex flex-wrap gap-2 pt-5">
+        <div className="relative mt-auto flex flex-wrap gap-2 pt-5">
           {p.stack.map((s) => (
             <span key={s} className="chip">
               {s}
             </span>
           ))}
         </div>
+        {/* visit CTA */}
+        <a
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${p.name}`}
+          className="relative mt-6 inline-flex w-fit items-center gap-2 font-mono text-sm font-semibold text-accent"
+        >
+          Visit project
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-bg raise-sm transition-all duration-300 group-hover:translate-x-1 group-hover:inset-sm">
+            <Icon name="arrowUpRight" size={14} />
+          </span>
+        </a>
       </article>
     </Reveal>
   );
@@ -95,7 +119,7 @@ export default function Projects() {
       {/* Header */}
       <Reveal>
         <div className="max-w-2xl">
-          <span className="eyebrow">{" selected work"}</span>
+          <span className="eyebrow"><span className="idx">04</span>selected work</span>
           <h2 className="grad-text mt-4 font-display text-3xl sm:text-4xl">
             Things I&apos;ve built
           </h2>

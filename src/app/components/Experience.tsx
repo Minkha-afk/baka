@@ -1,6 +1,7 @@
 import { Icon } from "./Icons";
 import Reveal from "./Reveal";
 import LoaderRing from "./LoaderRing";
+import TimelineRail from "./TimelineRail";
 import { experiences, type Experience } from "../lib/data";
 
 export default function Experience() {
@@ -12,7 +13,7 @@ export default function Experience() {
       {/* header */}
       <Reveal>
         <div className="mb-14 sm:mb-20 text-center">
-          <span className="eyebrow">{" experience"}</span>
+          <span className="eyebrow"><span className="idx">03</span>experience</span>
           <h2 className="grad-text mt-5 text-3xl sm:text-4xl md:text-5xl font-bold">
             Where I&apos;ve shipped
           </h2>
@@ -25,10 +26,7 @@ export default function Experience() {
       {/* timeline */}
       <div className="relative">
         {/* engraved rail — left on mobile, centered on lg */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1 bottom-1 left-[7px] w-[3px] rounded-full inset-sm lg:left-1/2 lg:-translate-x-1/2"
-        />
+        <TimelineRail className="pointer-events-none absolute top-1 bottom-1 left-[7px] w-[3px] rounded-full inset-sm lg:left-1/2 lg:-translate-x-1/2" />
 
         <ol className="space-y-12 lg:space-y-16">
           {experiences.map((exp: Experience, i: number) => {
@@ -58,7 +56,7 @@ export default function Experience() {
                   }
                 >
                   <Reveal delay={i * 120}>
-                    <article className="card card-hover p-6 rounded-[18px]">
+                    <article className="card card-hover rim tilt p-6 rounded-[18px]">
                       {/* top row */}
                       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
                         <div className="min-w-0">
