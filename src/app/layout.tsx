@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SITE_URL, personJsonLd } from "./lib/seo";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -24,40 +25,70 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://minhazul.dev";
+
+const TITLE = "Minhazul Islam Choudhury — DevOps & Full-Stack Engineer";
+const DESC =
+  "Minhazul Islam Choudhury (Minkha) is a DevOps-focused full-stack engineer from Guwahati, Assam, India — automating multi-server deployments, CI/CD pipelines and Docker Swarm clusters, and shipping apps with Node.js, GraphQL, React & Next.js.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Minhazul Islam Choudhury — DevOps & Full-Stack Engineer",
-  description:
-    "DevOps-focused full-stack engineer automating multi-server deployments, building CI/CD pipelines, and shipping scalable apps with Docker, Node.js, GraphQL, React & Next.js.",
+  title: { default: TITLE, template: "%s · Minhazul Islam Choudhury" },
+  description: DESC,
+  applicationName: "Minhazul Islam Choudhury",
   keywords: [
     "Minhazul Islam Choudhury",
-    "DevOps Engineer",
-    "Full-Stack Developer",
+    "Minhazul Choudhury",
+    "Minhazul Islam",
+    "Minhazul",
+    "Minkha",
+    "Minhazul Islam Choudhury portfolio",
+    "Minhazul Islam Choudhury DevOps",
+    "DevOps Engineer Guwahati",
+    "Full-Stack Developer Assam",
+    "DevOps Engineer India",
     "Docker",
+    "Docker Swarm",
     "CI/CD",
     "Node.js",
     "Next.js",
     "GraphQL",
-    "Portfolio",
   ],
-  authors: [{ name: "Minhazul Islam Choudhury" }],
+  authors: [{ name: "Minhazul Islam Choudhury", url: SITE_URL }],
+  creator: "Minhazul Islam Choudhury",
+  publisher: "Minhazul Islam Choudhury",
+  alternates: { canonical: "/" },
+  category: "technology",
   openGraph: {
-    title: "Minhazul Islam Choudhury — DevOps & Full-Stack Engineer",
-    description:
-      "Automating multi-server deployments and shipping scalable full-stack systems with Docker, CI/CD, Node.js, GraphQL, React & Next.js.",
-    url: SITE_URL,
+    title: TITLE,
+    description: DESC,
+    url: "/",
     siteName: "Minhazul Islam Choudhury",
-    type: "website",
+    type: "profile",
+    firstName: "Minhazul Islam",
+    lastName: "Choudhury",
+    username: "minkha-afk",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Minhazul Islam Choudhury — DevOps & Full-Stack Engineer",
+    title: TITLE,
     description:
-      "Automating multi-server deployments and shipping scalable full-stack systems.",
+      "DevOps & full-stack engineer automating multi-server deployments and shipping scalable systems.",
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -83,6 +114,10 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
